@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respiratory Tracking dari Gerak Bahu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Respiratory Tracking dari Gerak Bahu</h1>
+<p class="sub">Laju napas dihitung dari naik-turun bahu. Video diproses di browser dan tidak diunggah ke mana pun.</p>
+
+<div class="bar">
+  <button id="btnCam">Mulai kamera</button>
+  <div class="seg" role="group" aria-label="Metode tracking">
+    <button id="mB" class="on">B · Pose (MediaPipe)</button>
+    <button id="mA">A · Klasik (Optical Flow)</button>
+    <button id="mC">C · Deteksi Tepi (Sobel)</button>
+  </div>
+  <label><input type="checkbox" id="chkPre" checked> Preprocessing aktif</label>
+  <button id="btnReset">Reset</button>
+</div>
+
+<div class="grid">
+  <div class="box">
+    <canvas id="video" width="320" height="240"></canvas>
+    <p id="status">Klik “Mulai kamera” dan izinkan akses kamera.</p>
+  </div>
+  <div class="box">
+    <div><span class="bpm" id="bpm">--</span> <span class="unit">napas/menit</span></div>
+    <div class="row"><span>Tanpa preprocessing</span><b id="bpmRaw">--</b></div>
+    <div class="row"><span>Kepercayaan sinyal</span><b id="conf">--</b></div>
+    <div class="row"><span>Data terkumpul</span><b id="span">0 dtk</b></div>
+    <div class="row"><span>FPS</span><b id="fps">--</b></div>
+    <ul class="tips">
+      <li>Duduk tegak, kamera setinggi dada-bahu, kedua bahu terlihat.</li>
+      <li>Jarak sekitar 60–100 cm, cahaya cukup, badan jangan banyak bergerak.</li>
+      <li>Metode A: klik bahu kiri, lalu bahu kanan, pada video.</li>
+      <li>Metode C: klik tepat di tepi atas bahu (batas bahu dan latar), kiri lalu kanan.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="box" style="margin-top:12px">
+  <canvas id="chart" width="900" height="220"></canvas>
+  <p class="legend"><i style="background:var(--ac)"></i>sinyal setelah preprocessing<i style="background:var(--raw)"></i>sinyal mentah (30 detik terakhir)</p>
+</div>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
